@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة الطبيب | Clinara Med</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; overflow: hidden; }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .active-tab { border-bottom: 4px solid #1e40af; color: #1e40af; background: #eff6ff; }
+        .hidden-panel { display: none; }
+        /* لإخفاء الـ scrollbar مع الحفاظ على الحركة */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen flex relative text-slate-800">
+
+    <aside id="sidebar" class="fixed inset-y-0 right-0 w-72 bg-slate-900 text-white z-50 transform translate-x-full md:translate-x-0 sidebar-transition flex flex-col shadow-2xl">
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800 bg-blue-950">
+            <span class="font-black text-xl">Clinara <span class="text-blue-400">Med</span></span>
+            <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        
+        <div class="p-4 border-b border-slate-800 bg-slate-800/50">
+            <h3 class="text-[10px] font-black text-slate-500 uppercase mb-3">المرضى بالخارج (12)</h3>
+            <div id="patient-list" class="space-y-2 max-h-[60vh] overflow-y-auto no-scrollbar">
+                </div>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-2">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-blue-600 rounded-xl font-bold"><i data-lucide="users"></i> العيادة الحالية</a>
+            <a href="roles.html" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-900/20 rounded-xl transition"><i data-lucide="log-out"></i> خروج</a>
+        </nav>
+    </aside>
+
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+    <main class="flex-1 flex flex-col min-w-0 h-full">
+        
+        <header class="h-16 bg-white border-b flex justify-between items-center px-4 md:px-8 shadow-sm z-30">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="p-2 bg-slate-100 rounded-lg text-slate-600 md:hidden">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h2 class="font-bold text-slate-800 truncate text-sm md:text-base" id="current-patient-header">اختر مريضاً</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="hidden sm:inline-block text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold">متصل</span>
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-700">د</div>
+            </div>
+        </header>
+
+        <div class="flex-1 p-4 md:p-8 overflow-y-auto bg-slate-50" id="work-area">
+            
+            <div id="empty-state" class="h-full flex flex-col items-center justify-center text-slate-400 opacity-40">
+                <i data-lucide="user-search" size="64"></i>
+                <p class="text-center font-bold mt-4">افتح القائمة واختر مريضاً لبدء الكشف</p>
+            </div>
+
+            <div id="doctor-panel" class="hidden-panel space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border shadow-sm">
+                        <p class="text-[10px] font-bold text-blue-500 mb-2 uppercase">التاريخ الطبي</p>
+                        <p id="patient-history" class="text-xs leading-relaxed"></p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border shadow-sm border-r-4 border-r-red-500">
+                        <p class="text-[10px] font-bold text-red-500 mb-2 uppercase">حساسية</p>
+                        <p id="patient-alerts" class="text-xs font-bold"></p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border shadow-sm">
+                        <p class="text-[10px] font-bold text-slate-400 mb-2 uppercase">المؤشرات</p>
+                        <p class="text-xs font-bold">الضغط: <span id="p-bp"></span></p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="flex border-b text-xs md:text-sm overflow-x-auto no-scrollbar bg-slate-50">
+                        <button onclick="switchTab('diag')" id="btn-diag" class="flex-1 min-w-[100px] py-4 font-bold active-tab">التشخيص</button>
+                        <button onclick="switchTab('presc')" id="btn-presc" class="flex-1 min-w-[100px] py-4 font-bold text-slate-400">الروشتة</button>
+                        <button onclick="switchTab('labs')" id="btn-labs" class="flex-1 min-w-[100px] py-4 font-bold text-slate-400">الفحوصات</button>
+                    </div>
+                    <div class="p-4 md:p-6">
+                        <div id="diag" class="tab-panel">
+                            <textarea class="w-full h-32 md:h-48 p-4 bg-slate-50 border rounded-xl outline-none" placeholder="اكتب التشخيص..."></textarea>
+                            <button class="w-full mt-4 bg-blue-700 text-white py-3 rounded-xl font-bold shadow-lg">حفظ وإنهاء الكشف</button>
+                        </div>
+                        <div id="presc" class="tab-panel hidden-panel text-center py-10">
+                            <i data-lucide="pill" class="mx-auto text-slate-200 mb-4" size="48"></i>
+                            <p class="text-slate-400">واجهة الروشتة الإلكترونية</p>
+                        </div>
+                        <div id="labs" class="tab-panel hidden-panel text-center py-10">
+                            <i data-lucide="test-tube" class="mx-auto text-slate-200 mb-4" size="48"></i>
+                            <p class="text-slate-400">واجهة طلبات المعمل والأشعة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // داتا المرضى
+        const patients = [
+            { id: "1", name: "أحمد محمد علي", history: "ضغط مزمن، سكر نوع ثاني.", alert: "بنسلين", bp: "140/90" },
+            { id: "2", name: "سناء محمود حسن", history: "متابعة عظام، خشونة ركبة.", alert: "لا يوجد", bp: "120/80" },
+            { id: "3", name: "إبراهيم السيد", history: "ربو شعبي.", alert: "أتربة", bp: "115/75" },
+            { id: "4", name: "زينب مصطفى", history: "متابعة حمل.", alert: "لا يوجد", bp: "110/70" },
+            { id: "5", name: "محمود عبدالرحمن", history: "إصابة عمل.", alert: "لا يوجد", bp: "130/80" },
+            { id: "6", name: "فاطمة إبراهيم", history: "كشف دوري.", alert: "لا يوجد", bp: "120/80" },
+            { id: "7", name: "خالد سيد", history: "آلام ظهر.", alert: "لا يوجد", bp: "140/90" },
+            { id: "8", name: "منى زكي", history: "التهاب لوزتين.", alert: "سلفا", bp: "120/80" },
+            { id: "9", name: "ياسر جلال", history: "جهاز هضمي.", alert: "لا يوجد", bp: "125/85" },
+            { id: "10", name: "هدى حسين", history: "فحص شامل.", alert: "لا يوجد", bp: "115/75" },
+            { id: "11", name: "كمال الشناوي", history: "أنيميا.", alert: "لا يوجد", bp: "105/65" },
+            { id: "12", name: "ليلى طاهر", history: "صداع نصفي.", alert: "لا يوجد", bp: "120/80" }
+        ];
+
+        // 1. توليد القائمة
+        const list = document.getElementById('patient-list');
+        patients.forEach(p => {
+            const btn = document.createElement('button');
+            btn.className = "w-full text-right p-3 rounded-lg hover:bg-slate-800 transition text-sm flex justify-between items-center";
+            btn.innerHTML = `<span>${p.name}</span> <span class="text-[10px] opacity-50">#${p.id}</span>`;
+            btn.onclick = () => selectPatient(p);
+            list.appendChild(btn);
+        });
+
+        // 2. دالة فتح وقفل الـ Sidebar
+        function toggleSidebar() {
+            const side = document.getElementById('sidebar');
+            const over = document.getElementById('overlay');
+            side.classList.toggle('translate-x-full');
+            over.classList.toggle('hidden');
+        }
+
+        // 3. اختيار مريض
+        function selectPatient(p) {
+            document.getElementById('empty-state').classList.add('hidden-panel');
+            document.getElementById('doctor-panel').classList.remove('hidden-panel');
+            document.getElementById('current-patient-header').innerText = "كشف: " + p.name;
+            document.getElementById('patient-history').innerText = p.history;
+            document.getElementById('patient-alerts').innerText = p.alert;
+            document.getElementById('p-bp').innerText = p.bp;
+            
+            // قفل السايدبار في الموبايل بعد الاختيار
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        // 4. التبديل بين التبويبات
+        function switchTab(id) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden-panel'));
+            document.querySelectorAll('button[id^="btn-"]').forEach(b => {
+                b.classList.remove('active-tab');
+                b.classList.add('text-slate-400');
+            });
+            document.getElementById(id).classList.remove('hidden-panel');
+            document.getElementById('btn-' + id).classList.add('active-tab');
+            document.getElementById('btn-' + id).classList.remove('text-slate-400');
+            lucide.createIcons();
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>

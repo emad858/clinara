@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعمل المركزي | Clinara Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; overflow: hidden; }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen flex relative text-slate-800">
+
+    <aside id="sidebar" class="fixed inset-y-0 right-0 w-64 bg-slate-900 text-white z-50 transform translate-x-full md:translate-x-0 sidebar-transition flex flex-col shadow-xl">
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800 bg-emerald-950">
+            <span class="font-black text-xl">Clinara <span class="text-emerald-400">Lab</span></span>
+            <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <nav class="flex-1 py-6 px-4 space-y-2">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-emerald-600 text-white rounded-xl font-bold shadow-lg shadow-emerald-900/50">
+                <i data-lucide="test-tube-2"></i>
+                <span>طلبات الفحص</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a href="roles.html" class="flex items-center text-slate-500 font-bold gap-2 p-2 hover:text-white transition text-sm">
+                <i data-lucide="log-out"></i> <span>خروج</span>
+            </a>
+        </div>
+    </aside>
+
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+    <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+        
+        <header class="h-16 bg-white border-b flex justify-between items-center px-4 md:px-8 shadow-sm z-30">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="p-2 bg-slate-100 rounded-lg text-slate-600 md:hidden">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h2 class="font-bold text-slate-800 italic uppercase text-xs md:text-base truncate">وحدة التحاليل والأشعة</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="bg-emerald-100 text-emerald-700 text-[9px] md:text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">متصل بالعيادات</span>
+            </div>
+        </header>
+
+        <div class="p-4 md:p-8 overflow-y-auto flex-1 no-scrollbar">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+                
+                <div class="lg:col-span-1 bg-white rounded-2xl border shadow-sm flex flex-col overflow-hidden">
+                    <div class="p-4 border-b bg-slate-50 font-black text-[10px] md:text-xs text-slate-500 uppercase">طلبات العيادات اللحظية</div>
+                    <div class="max-h-[300px] lg:max-h-none overflow-y-auto divide-y divide-slate-50">
+                        <div onclick="showRequest()" class="p-4 hover:bg-emerald-50 cursor-pointer transition border-r-4 border-emerald-500 bg-emerald-50/30">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="font-bold text-slate-900 text-sm md:text-base">أحمد محمد علي</h4>
+                                <span class="text-[10px] text-emerald-600 font-bold bg-emerald-100 px-2 py-0.5 rounded">عاجل</span>
+                            </div>
+                            <p class="text-[10px] md:text-xs text-slate-500 italic mb-2">طلب من: عيادة الباطنة (د. محمد)</p>
+                            <div class="flex gap-1 flex-wrap">
+                                <span class="bg-slate-100 text-slate-600 text-[9px] px-2 py-0.5 rounded-full font-bold">CBC</span>
+                                <span class="bg-slate-100 text-slate-600 text-[9px] px-2 py-0.5 rounded-full font-bold">Glucose</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white rounded-2xl border shadow-sm p-4 md:p-8 flex flex-col min-h-[400px]">
+                    
+                    <div id="empty-lab" class="flex-1 flex flex-col items-center justify-center opacity-30 text-center">
+                        <i data-lucide="microscope" size="64" class="mb-4"></i>
+                        <p class="font-bold text-sm md:text-base">اختر طلباً من القائمة لبدء تسجيل النتائج</p>
+                    </div>
+
+                    <div id="lab-form" class="hidden space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center border-b pb-4 gap-2">
+                            <h3 class="text-lg md:text-xl font-black">تسجيل نتائج التحليل</h3>
+                            <span class="text-xs md:text-sm text-slate-400 font-bold">مريض: أحمد محمد علي (#28501)</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-widest">صورة دم كاملة (CBC)</label>
+                                    <input type="text" placeholder="أدخل النتيجة..." class="w-full bg-white border border-slate-200 p-3 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-widest">نسبة السكر (Glucose)</label>
+                                    <input type="text" placeholder="أدخل النتيجة..." class="w-full bg-white border border-slate-200 p-3 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <label class="block text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-widest">تقرير الأشعة (في حال طلبها)</label>
+                                <div class="border-2 border-dashed border-slate-300 rounded-xl p-6 md:p-8 text-center cursor-pointer hover:bg-slate-100 hover:border-emerald-400 transition group">
+                                    <i data-lucide="upload-cloud" class="mx-auto text-slate-400 mb-2 group-hover:text-emerald-500 transition"></i>
+                                    <p class="text-[10px] md:text-xs text-slate-500 font-bold">اسحب وارفع صورة الأشعة هنا</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="sendResults()" class="w-full bg-emerald-700 text-white py-4 rounded-xl font-black text-base md:text-lg hover:bg-emerald-800 shadow-xl shadow-emerald-700/20 transition-all flex items-center justify-center gap-3">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            اعتماد وإرسال النتائج لحظياً
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // دالة التبديل للقائمة الجانبية
+        function toggleSidebar() {
+            const side = document.getElementById('sidebar');
+            const over = document.getElementById('overlay');
+            side.classList.toggle('translate-x-full');
+            over.classList.toggle('hidden');
+        }
+
+        function showRequest() {
+            document.getElementById('empty-lab').classList.add('hidden');
+            document.getElementById('lab-form').classList.remove('hidden');
+            
+            // في الموبايل، ننتقل بالصفحة للأسفل لرؤية الفورم
+            if (window.innerWidth < 1024) {
+                document.getElementById('lab-form').scrollIntoView({ behavior: 'smooth' });
+            }
+            lucide.createIcons();
+        }
+
+        function sendResults() {
+            alert("تم رفع النتائج على ملف المريض المركزي. تم إشعار الطبيب والمريض آلياً عبر المنظومة الموحدة.");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

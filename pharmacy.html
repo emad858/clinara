@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصيدلية الذكية | Clinara Pharmacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; overflow: hidden; }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .scanner-line { height: 2px; background: #22c55e; position: absolute; width: 100%; animation: scan 2s infinite linear; }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-orange-50/30 h-screen flex relative text-slate-800">
+
+    <aside id="sidebar" class="fixed inset-y-0 right-0 w-64 bg-slate-900 text-white z-50 transform translate-x-full md:translate-x-0 sidebar-transition flex flex-col shadow-xl">
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800 bg-orange-950">
+            <span class="font-black text-xl">Clinara <span class="text-orange-400">Pharm</span></span>
+            <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <nav class="flex-1 py-6 px-4 space-y-2">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-orange-600 text-white rounded-xl font-bold shadow-lg">
+                <i data-lucide="pill"></i>
+                <span>صرف الأدوية</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800 rounded-xl transition">
+                <i data-lucide="package"></i>
+                <span>مراقبة المخزون</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a href="roles.html" class="flex items-center text-slate-500 font-bold gap-2 p-2 hover:text-white transition text-sm">
+                <i data-lucide="log-out"></i> <span>خروج</span>
+            </a>
+        </div>
+    </aside>
+
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+    <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+        
+        <header class="h-16 bg-white border-b flex justify-between items-center px-4 md:px-8 shadow-sm z-30">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="p-2 bg-slate-100 rounded-lg text-slate-600 md:hidden">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h2 class="font-bold text-slate-800 uppercase italic tracking-tighter text-xs md:text-base truncate">وحدة صرف الدواء المميكنة</h2>
+            </div>
+            <div class="bg-orange-100 text-orange-700 text-[9px] md:text-[10px] px-2 py-1 rounded-full font-bold uppercase whitespace-nowrap">الرقابة: فعالة</div>
+        </header>
+
+        <div class="flex-1 p-4 md:p-8 overflow-y-auto no-scrollbar flex flex-col items-center justify-center">
+            
+            <div id="scan-step" class="text-center max-w-sm w-full animate-in fade-in duration-500">
+                <div class="w-20 h-20 md:w-24 md:h-24 bg-orange-100 text-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-sm">
+                    <i data-lucide="qr-code" size="48"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black text-slate-900 mb-2">صرف دواء جديد</h3>
+                <p class="text-xs md:text-sm text-slate-500 mb-8 font-medium italic">يرجى مسح الرمز التعريفي للمواطن (QR) للتحقق من الروشتة</p>
+                
+                <div class="relative w-40 h-40 md:w-48 md:h-48 mx-auto mb-8 bg-black rounded-2xl overflow-hidden border-4 border-orange-200 shadow-inner">
+                    <div class="scanner-line"></div>
+                </div>
+
+                <button onclick="verifyPatient()" class="w-full bg-orange-600 text-white py-4 rounded-2xl font-black text-base md:text-lg hover:bg-orange-700 shadow-xl shadow-orange-600/20 transition-all active:scale-95">
+                    بدء المسح (Simulate Scan)
+                </button>
+            </div>
+
+            <div id="dispense-panel" class="hidden w-full max-w-2xl bg-white rounded-3xl border shadow-2xl p-4 md:p-8 animate-in zoom-in duration-300">
+                <div class="flex flex-col sm:flex-row items-center sm:justify-between mb-8 border-b pb-6 gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold shadow-sm">أ</div>
+                        <div class="text-center sm:text-right">
+                            <h4 class="font-black text-slate-800">أحمد محمد علي</h4>
+                            <p class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">ملف: #28501 | مأمن شامل</p>
+                        </div>
+                    </div>
+                    <div class="text-center sm:text-left bg-slate-50 px-4 py-2 rounded-xl border border-slate-100">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">تاريخ الروشتة</p>
+                        <p class="text-xs md:text-sm font-black text-slate-700 italic">اليوم - 12:30 م</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 mb-8">
+                    <h5 class="text-[10px] font-black text-orange-600 uppercase tracking-widest text-center sm:text-right">الأدوية الموصوفة الكترونياً:</h5>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <div class="text-center sm:text-right">
+                            <p class="font-bold text-slate-800 italic text-sm md:text-base">أوجمنتين (Augmentin 1g)</p>
+                            <p class="text-[10px] md:text-xs text-slate-500">الجرعة: مرتين يومياً بعد الأكل</p>
+                        </div>
+                        <div class="text-green-600 text-[10px] md:text-xs font-bold flex items-center gap-1 bg-green-50 px-2 py-1 rounded-lg">
+                            <i data-lucide="check-circle" class="w-3 h-3 md:w-4 h-4"></i> متاح بالمخزن
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 flex gap-3 mb-8">
+                    <i data-lucide="info" class="text-amber-600 w-5 h-5 flex-shrink-0"></i>
+                    <p class="text-[10px] text-amber-700 font-bold leading-relaxed">بناءً على بروتوكول الحوكمة: سيتم خصم هذا الدواء آلياً من عهدة "صيدلية وحدة ميت غمر" وتحديث رصيد النواقص المركزي.</p>
+                </div>
+
+                <button onclick="finalizeDispense()" class="w-full bg-slate-900 text-white py-4 md:py-5 rounded-2xl font-black text-base md:text-xl hover:bg-black transition-all flex items-center justify-center gap-3 shadow-xl">
+                    <i data-lucide="package-check" class="w-5 h-5 md:w-6 h-6"></i>
+                    تأكيد صرف الدواء النهائي
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // دالة التبديل للقائمة الجانبية
+        function toggleSidebar() {
+            const side = document.getElementById('sidebar');
+            const over = document.getElementById('overlay');
+            side.classList.toggle('translate-x-full');
+            over.classList.toggle('hidden');
+        }
+
+        function verifyPatient() {
+            document.getElementById('scan-step').classList.add('hidden');
+            document.getElementById('dispense-panel').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function finalizeDispense() {
+            alert("تم تأكيد الصرف بنجاح. تم خصم الكمية من مخزن الوحدة وتحديث سجل المواطن المركزي.");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

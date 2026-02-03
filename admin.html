@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الرقابة المركزية | Clinara Governance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; overflow: hidden; }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+        .chart-bar { transition: height 1s ease-in-out; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen flex relative text-slate-800">
+
+    <aside id="sidebar" class="fixed inset-y-0 right-0 w-64 bg-slate-900 text-slate-300 z-50 transform translate-x-full md:translate-x-0 sidebar-transition flex flex-col shadow-2xl">
+        <div class="h-20 flex flex-col items-center justify-center border-b border-slate-800 bg-slate-950 relative">
+            <span class="font-black text-2xl text-white tracking-tighter">Clinara <span class="text-blue-500">HQ</span></span>
+            <span class="text-[10px] text-blue-400 font-bold uppercase tracking-widest">منظومة الحوكمة الرقمية</span>
+            <button onclick="toggleSidebar()" class="absolute left-4 top-6 md:hidden text-slate-500 hover:text-white">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <nav class="flex-1 py-8 px-4 space-y-2">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-blue-600 text-white rounded-xl font-bold shadow-lg shadow-blue-900/50">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                <span>التقرير العام</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl transition">
+                <i data-lucide="package" class="w-5 h-5"></i>
+                <span>رقابة المخزون</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl transition">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+                <span>الإيرادات والمطالبات</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800 rounded-xl transition text-red-400">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                <span>إدارة الأزمات</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800">
+            <a href="roles.html" class="flex items-center gap-2 p-2 text-sm font-bold hover:text-white transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span>خروج من النظام</span>
+            </a>
+        </div>
+    </aside>
+
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+    <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+        
+        <header class="h-20 bg-white border-b flex justify-between items-center px-4 md:px-10 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="p-2 bg-slate-100 rounded-lg text-slate-600 md:hidden">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="min-w-0">
+                    <h2 class="text-sm md:text-xl font-black text-slate-800 truncate">لوحة المتابعة اللحظية</h2>
+                    <p class="text-[9px] md:text-xs text-slate-400 font-bold uppercase tracking-tight">تحديث: <span class="text-blue-600">منذ دقيقة واحدة</span></p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2 md:gap-6">
+                <div class="hidden sm:block">
+                    <div class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-[9px] font-black border border-red-100 animate-pulse">
+                        عجز أنسولين (الجيزة)
+                    </div>
+                </div>
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-slate-100 rounded-full border-2 border-blue-500 flex items-center justify-center font-black text-slate-700">M</div>
+            </div>
+        </header>
+
+        <div class="p-4 md:p-10 space-y-8 overflow-y-auto flex-1 no-scrollbar">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-blue-50 text-blue-600 rounded-2xl"><i data-lucide="users"></i></div>
+                        <span class="text-green-500 text-xs font-bold">+12%</span>
+                    </div>
+                    <p class="text-slate-400 text-[10px] font-black uppercase mb-1">المترددين اليوم</p>
+                    <p class="text-2xl md:text-3xl font-black text-slate-900 leading-none">14,250</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-2xl"><i data-lucide="bed"></i></div>
+                        <span class="text-slate-400 text-xs font-bold">مستقر</span>
+                    </div>
+                    <p class="text-slate-400 text-[10px] font-black uppercase mb-1">إشغال الأسرة</p>
+                    <p class="text-2xl md:text-3xl font-black text-slate-900 leading-none">82%</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-amber-50 text-amber-600 rounded-2xl"><i data-lucide="dollar-sign"></i></div>
+                        <span class="text-red-500 text-xs font-bold">-5% هدر</span>
+                    </div>
+                    <p class="text-slate-400 text-[10px] font-black uppercase mb-1">الإيرادات (ج.م)</p>
+                    <p class="text-2xl md:text-3xl font-black text-slate-900 leading-none">1.2M</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm border-r-4 border-r-blue-600">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-blue-50 text-blue-900 rounded-2xl"><i data-lucide="check-circle"></i></div>
+                        <span class="text-blue-600 text-xs font-bold">جيد</span>
+                    </div>
+                    <p class="text-slate-400 text-[10px] font-black uppercase mb-1">مؤشر الجودة</p>
+                    <p class="text-2xl md:text-3xl font-black text-blue-900 leading-none">4.8/5</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="font-black text-slate-800 text-sm md:text-base">التدفق النقدي والإنفاق</h3>
+                        <div class="flex gap-2">
+                             <span class="flex items-center gap-1 text-[8px] text-blue-600 font-bold uppercase tracking-widest"><span class="w-2 h-2 bg-blue-600 rounded-full"></span> إيراد</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex items-end gap-3 md:gap-4 h-48 px-2">
+                        <div class="flex-1 flex flex-col items-center gap-2 group">
+                            <div class="w-full bg-slate-100 rounded-t-xl h-24 relative overflow-hidden"><div class="absolute bottom-0 w-full bg-blue-600 h-3/4 chart-bar"></div></div>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">يناير</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group">
+                            <div class="w-full bg-slate-100 rounded-t-xl h-32 relative overflow-hidden"><div class="absolute bottom-0 w-full bg-blue-600 h-1/2 chart-bar"></div></div>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">فبراير</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group">
+                            <div class="w-full bg-slate-100 rounded-t-xl h-40 relative overflow-hidden"><div class="absolute bottom-0 w-full bg-blue-600 h-4/5 chart-bar"></div></div>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">مارس</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2 group">
+                            <div class="w-full bg-slate-100 rounded-t-xl h-28 relative overflow-hidden"><div class="absolute bottom-0 w-full bg-blue-600 h-2/3 chart-bar"></div></div>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">ابريل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="font-black text-slate-800 mb-6 italic text-sm md:text-base">رقابة المخزون اللحظية</h3>
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[10px] font-bold">
+                                <span>مستشفى الجيزة العام</span>
+                                <span class="text-red-600">عجز طوارئ</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-red-500 w-[15%]"></div></div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-[10px] font-bold">
+                                <span>وحدة ميت غمر الريفية</span>
+                                <span class="text-green-600">مخزون آمن</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-green-500 w-[85%]"></div></div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-8 bg-slate-50 text-blue-900 border border-blue-100 py-3 rounded-2xl font-bold text-xs hover:bg-blue-100 transition shadow-sm">
+                        إصدار أمر توريد مركزي طارئ
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-[2rem] shadow-2xl overflow-hidden border border-slate-800">
+                <div class="p-6 md:p-8 border-b border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="text-center sm:text-right">
+                        <h3 class="text-lg md:text-xl font-black mb-1">وحدة حوكمة مرفوضات التأمين</h3>
+                        <p class="text-slate-500 text-[10px] uppercase font-bold tracking-widest">هيئة التأمين الصحي الشامل</p>
+                    </div>
+                    <div class="text-center sm:text-left bg-slate-800 px-6 py-3 rounded-2xl border border-slate-700">
+                        <p class="text-xl md:text-2xl font-black text-red-500 tracking-tighter">450,000 ج.م</p>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase">إجمالي المرفوضات (هذا الشهر)</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto no-scrollbar">
+                    <table class="w-full text-right text-xs md:text-sm min-w-[700px]">
+                        <thead class="bg-slate-800/50 text-slate-400">
+                            <tr>
+                                <th class="p-4 md:p-6 font-black uppercase">المنشأة</th>
+                                <th class="p-4 md:p-6 font-black uppercase">سبب الرفض الرئيسي</th>
+                                <th class="p-4 md:p-6 font-black uppercase text-center">عدد الحالات</th>
+                                <th class="p-4 md:p-6 font-black uppercase">القيمة المهدرة</th>
+                                <th class="p-4 md:p-6 font-black uppercase text-center">الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr class="hover:bg-slate-800/30 transition">
+                                <td class="p-4 md:p-6 font-bold">مستشفى العام (الجيزة)</td>
+                                <td class="p-4 md:p-6 text-slate-400">خطأ في أكواد العمليات</td>
+                                <td class="p-4 md:p-6 text-center font-mono">124</td>
+                                <td class="p-4 md:p-6 text-red-400 font-bold">180,000 ج.م</td>
+                                <td class="p-4 md:p-6 text-center"><span class="bg-blue-900/50 text-blue-400 px-2 py-1 rounded text-[9px] font-black uppercase">أتمتة الأكواد</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition">
+                                <td class="p-4 md:p-6 font-bold">مستشفى أم المصريين</td>
+                                <td class="p-4 md:p-6 text-slate-400">عدم استكمال الملف الطبي</td>
+                                <td class="p-4 md:p-6 text-center font-mono">85</td>
+                                <td class="p-4 md:p-6 text-red-400 font-bold">95,000 ج.م</td>
+                                <td class="p-4 md:p-6 text-center"><span class="bg-blue-900/50 text-blue-400 px-2 py-1 rounded text-[9px] font-black uppercase">تنبيه آلي</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // دالة التبديل للقائمة الجانبية
+        function toggleSidebar() {
+            const side = document.getElementById('sidebar');
+            const over = document.getElementById('overlay');
+            side.classList.toggle('translate-x-full');
+            over.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
